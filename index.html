@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>SCP Foundation · ID Card Generator</title>
+  <!-- Tailwind CSS v3 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2canvas untuk download PNG -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #0a0e1a 0%, #0f132a 100%);
+    }
+    .id-card-paper {
+      transition: all 0.2s ease;
+    }
+    @media print {
+      body { background: white; }
+      .no-print { display: none; }
+    }
+    input, select {
+      transition: all 0.2s;
+    }
+    input:focus, select:focus {
+      transform: scale(1.01);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased p-4 md:p-8">
+
+  <div class="max-w-6xl mx-auto">
+    <!-- HEADER -->
+    <div class="text-center mb-8 no-print">
+      <div class="inline-flex items-center gap-2 bg-black/50 backdrop-blur-sm px-5 py-2 rounded-full border border-gray-700 shadow-lg mb-3">
+        <span class="text-xs font-mono text-red-500">SCP</span>
+        <span class="text-white/70 text-xs">● SECURE ● CONTAIN ● PROTECT ●</span>
+        <span class="text-xs font-mono text-red-500">FOUNDATION</span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-gray-100 to-gray-400 bg-clip-text text-transparent">ID CARD REGISTRATION</h1>
+      <p class="text-gray-400 text-sm mt-1 font-mono">Clearance Level ████ — Personnel Dossier [SCP-1892]</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <!-- FORM INPUT -->
+      <div class="bg-gray-900/90 backdrop-blur-sm border border-gray-700 rounded-2xl shadow-2xl p-6 no-print">
+        <div class="flex items-center gap-2 border-b border-gray-700 pb-3 mb-5">
+          <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+          <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+          <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+          <span class="text-gray-400 text-xs font-mono ml-2">ID_TERMINAL://INPUT</span>
+          <span class="ml-auto text-xs text-red-400 font-mono">v.2584</span>
+        </div>
+        
+        <div class="space-y-5">
+          <!-- FULL NAME -->
+          <div>
+            <label class="block text-gray-300 text-sm font-semibold mb-1 tracking-wide uppercase font-mono">FULL NAME</label>
+            <input type="text" id="fullName" value="KAKONOOMOIDE" 
+              class="w-full bg-gray-800 border border-gray-600 rounded-lg py-2.5 px-4 text-gray-200 focus:outline-none focus:ring-2 focus:ring-red-600/60">
+          </div>
+
+          <!-- TANGGAL LAHIR -->
+          <div>
+            <label class="block text-gray-300 text-sm font-semibold mb-1 tracking-wide uppercase font-mono">TANGGAL LAHIR (MM/DD/YYYY)</label>
+            <input type="text" id="dob" value="04/12/1998" placeholder="mm/dd/yyyy"
+              class="w-full bg-gray-800 border border-gray-600 rounded-lg py-2.5 px-4 text-gray-200 focus:outline-none focus:ring-2 focus:ring-red-600/60">
+          </div>
+
+          <!-- GENDER - HANYA MALE DAN FEMALE -->
+          <div>
+            <label class="block text-gray-300 text-sm font-semibold mb-1 tracking-wide uppercase font-mono">GENDER</label>
+            <select id="gender" class="w-full bg-gray-800 border border-gray-600 rounded-lg py-2.5 px-4 text-gray-200 focus:ring-2 focus:ring-red-600/60">
+              <option value="Male" selected>Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+
+          <!-- HEIGHT -->
+          <div>
+            <label class="block text-gray-300 text-sm font-semibold mb-1 tracking-wide uppercase font-mono">HEIGHT (CM / FT)</label>
+            <input type="text" id="height" value="188 cm (6'2'')" placeholder="e.g. 175 cm"
+              class="w-full bg-gray-800 border border-gray-600 rounded-lg py-2.5 px-4 text-gray-200 focus:outline-none focus:ring-2 focus:ring-red-600/60">
+          </div>
+
+          <!-- CLASS -->
+          <div>
+            <label class="block text-gray-300 text-sm font-semibold mb-1 tracking-wide uppercase font-mono">CLASS</label>
+            <input type="text" id="class" value="Euclid - Personnel Class C"
+              class="w-full bg-gray-800 border border-gray-600 rounded-lg py-2.5 px-4 text-gray-200 focus:outline-none focus:ring-2 focus:ring-red-600/60">
+          </div>
+
+          <!-- MUGSHOT UPLOAD -->
+          <div>
+            <label class="block text-gray-300 text-sm font-semibold mb-1 tracking-wide uppercase font-mono">MUGSHOT / PORTRET</label>
+            <input type="file" id="mugshotUpload" accept="image/png, image/jpeg, image/jpg"
+              class="w-full text-sm text-gray-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-sm file:font-medium file:bg-gray-700 file:text-gray-200 hover:file:bg-gray-600">
+            <div class="flex items-center gap-3 mt-2">
+              <div class="w-12 h-12 bg-gray-800 border border-gray-600 rounded-md overflow-hidden flex items-center justify-center">
+                <img id="mugshotPreview" class="object-cover w-full h-full hidden" alt="preview">
+                <span id="noImageIcon" class="text-gray-500 text-xl">📷</span>
+              </div>
+              <p class="text-xs text-gray-500">Upload foto untuk tampil di kartu</p>
+            </div>
+          </div>
+
+          <!-- Tombol Download -->
+          <button id="downloadBtn" class="w-full mt-4 bg-gradient-to-r from-red-800 to-red-900 hover:from-red-700 hover:to-red-800 text-white font-bold py-3 rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+            ⬇️ DOWNLOAD ID CARD (PNG)
+          </button>
+          <p class="text-xs text-center text-gray-500 mt-2">✨ Setiap perubahan data langsung tercermin di kartu ID</p>
+        </div>
+      </div>
+
+      <!-- ID CARD PREVIEW -->
+      <div class="flex flex-col items-center">
+        <div class="text-xs font-mono text-gray-400 mb-2 self-start no-print">🔒 OFFICIAL ID CARD (PREVIEW)</div>
+        
+        <div id="idCard" class="w-full max-w-md id-card-paper bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl shadow-2xl border border-gray-600 overflow-hidden">
+          <!-- Header Umbrella + SCP -->
+          <div class="bg-gray-950/90 px-5 py-3 border-b border-red-900/50 flex justify-between items-center">
+            <div class="flex items-center gap-1">
+              <span class="text-white font-black text-xl tracking-wider">UMBRELLA</span>
+              <span class="text-[10px] text-gray-400 font-mono">corp.</span>
+            </div>
+            <div class="flex gap-2">
+              <span class="text-[10px] font-mono bg-red-950/70 text-red-300 px-2 py-0.5 rounded">SCP</span>
+              <span class="text-[10px] font-mono text-gray-400">v.2584</span>
+            </div>
+          </div>
+          
+          <!-- Body ID Card -->
+          <div class="p-5 space-y-3">
+            <!-- ID Number + Experiment -->
+            <div class="flex justify-between items-center border-b border-gray-700 pb-1">
+              <div>
+                <span class="text-[9px] text-gray-400 font-mono tracking-wider">ID NUMBER</span>
+                <div class="text-gray-200 font-mono text-sm font-bold">SCP-1892-487</div>
+              </div>
+              <div class="text-right">
+                <span class="text-[9px] text-gray-400 font-mono">EXPERIMENT</span>
+                <div class="text-yellow-400 text-xs font-bold tracking-wide">SCP-1892</div>
+              </div>
+            </div>
+
+            <!-- NAME + CLASS -->
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[9px] text-gray-400 uppercase tracking-wider">NAME · SUBJECT</span>
+                <div id="cardName" class="text-white text-lg font-bold tracking-wide font-mono">KAKONOOMOIDE</div>
+              </div>
+              <div class="text-right">
+                <span class="text-[9px] text-gray-400">CLASS</span>
+                <div id="cardClass" class="text-red-300 text-sm font-semibold">Euclid - Personnel Class C</div>
+              </div>
+            </div>
+
+            <!-- Detail grid -->
+            <div class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+              <div>
+                <span class="text-[9px] text-gray-400 block">TANGGAL LAHIR</span>
+                <span id="cardDob" class="text-gray-200 font-mono text-sm">04/12/1998</span>
+              </div>
+              <div>
+                <span class="text-[9px] text-gray-400 block">GENDER</span>
+                <span id="cardGender" class="text-gray-200 font-mono text-sm">Male</span>
+              </div>
+              <div>
+                <span class="text-[9px] text-gray-400 block">HEIGHT</span>
+                <span id="cardHeight" class="text-gray-200 font-mono text-sm">188 cm (6'2'')</span>
+              </div>
+              <div>
+                <span class="text-[9px] text-gray-400 block">RELEASE DATE</span>
+                <span class="text-gray-200 font-mono text-sm">2584/06/06</span>
+              </div>
+            </div>
+
+            <!-- Mugshot + Biometric Seal -->
+            <div class="flex gap-3 items-center pt-1 border-t border-gray-700/60 mt-1">
+              <div class="w-20 h-24 bg-gray-950 rounded-md border border-gray-600 flex items-center justify-center overflow-hidden">
+                <img id="cardMugshot" class="object-cover w-full h-full hidden" alt="mugshot">
+                <div id="cardDefaultIcon" class="text-center text-gray-500 text-3xl">👤</div>
+              </div>
+              <div class="flex-1 text-[10px] text-gray-400 font-mono space-y-1">
+                <div class="uppercase tracking-wider">BIOMETRIC SEAL</div>
+                <div class="h-px bg-red-900/40 w-full my-1"></div>
+                <div><span class="text-red-400">●</span> AUTHORIZED PERSONNEL ONLY</div>
+                <div class="text-[9px]">▸ O5-█ APPROVAL</div>
+              </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center bg-black/40 rounded-md py-2 mt-2">
+              <div class="flex justify-center gap-2 text-[10px] tracking-widest font-mono text-gray-400">
+                <span>SCPF//ID/1892</span>
+                <span>|</span>
+                <span>LEVEL 3 CLEARANCE</span>
+                <span>|</span>
+                <span id="cardFooterDate">04/12/1998</span>
+              </div>
+            </div>
+            <div class="text-[8px] text-center text-gray-500 font-mono">** Unauthorized removal or duplication is a breach of Foundation protocol **</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ambil semua elemen input
+    const fullNameInput = document.getElementById('fullName');
+    const dobInput = document.getElementById('dob');
+    const genderSelect = document.getElementById('gender');
+    const heightInput = document.getElementById('height');
+    const classInput = document.getElementById('class');
+    const mugshotUpload = document.getElementById('mugshotUpload');
+    const mugshotPreview = document.getElementById('mugshotPreview');
+    const noImageIcon = document.getElementById('noImageIcon');
+
+    // Elemen kartu ID
+    const cardName = document.getElementById('cardName');
+    const cardClass = document.getElementById('cardClass');
+    const cardDob = document.getElementById('cardDob');
+    const cardGender = document.getElementById('cardGender');
+    const cardHeight = document.getElementById('cardHeight');
+    const cardFooterDate = document.getElementById('cardFooterDate');
+    const cardMugshot = document.getElementById('cardMugshot');
+    const cardDefaultIcon = document.getElementById('cardDefaultIcon');
+
+    // Variabel untuk menyimpan data foto
+    let currentMugshotURL = null;
+
+    // FUNCTION: Update semua data di kartu ID (real-time)
+    function updateCard() {
+      // Update Nama
+      let nameValue = fullNameInput.value.trim();
+      if (nameValue === "") nameValue = "UNKNOWN";
+      cardName.innerText = nameValue.toUpperCase();
+      
+      // Update Class
+      let classValue = classInput.value.trim();
+      if (classValue === "") classValue = "Unclassified";
+      cardClass.innerText = classValue;
+      
+      // Update Tanggal Lahir
+      let dobValue = dobInput.value.trim();
+      if (dobValue === "") dobValue = "██/██/████";
+      cardDob.innerText = dobValue;
+      cardFooterDate.innerText = dobValue;
+      
+      // Update Gender (Male/Female saja)
+      cardGender.innerText = genderSelect.value;
+      
+      // Update Height
+      let heightValue = heightInput.value.trim();
+      if (heightValue === "") heightValue = "Unknown";
+      cardHeight.innerText = heightValue;
+      
+      // Update Mugshot
+      if (currentMugshotURL) {
+        cardMugshot.src = currentMugshotURL;
+        cardMugshot.classList.remove('hidden');
+        cardDefaultIcon.classList.add('hidden');
+      } else {
+        cardMugshot.classList.add('hidden');
+        cardDefaultIcon.classList.remove('hidden');
+      }
+    }
+
+    // Handle upload foto
+    function handleMugshotUpload(event) {
+      const file = event.target.files[0];
+      if (!file) {
+        currentMugshotURL = null;
+        mugshotPreview.classList.add('hidden');
+        mugshotPreview.src = "";
+        noImageIcon.classList.remove('hidden');
+        updateCard();
+        return;
+      }
+      
+      if (!file.type.startsWith('image/')) {
+        alert('Hanya file gambar yang diperbolehkan (PNG/JPG)');
+        mugshotUpload.value = '';
+        return;
+      }
+      
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        currentMugshotURL = e.target.result;
+        mugshotPreview.src = currentMugshotURL;
+        mugshotPreview.classList.remove('hidden');
+        noImageIcon.classList.add('hidden');
+        updateCard();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Download ID Card sebagai PNG
+    async function downloadIDCard() {
+      const card = document.getElementById('idCard');
+      if (!card) return;
+      
+      const downloadBtn = document.getElementById('downloadBtn');
+      const originalText = downloadBtn.innerHTML;
+      
+      try {
+        downloadBtn.innerHTML = '<span>⏳</span> GENERATING PNG...';
+        downloadBtn.disabled = true;
+        
+        updateCard();
+        await new Promise(resolve => setTimeout(resolve, 100));
+        
+        const canvas = await html2canvas(card, {
+          scale: 2.5,
+          backgroundColor: '#111827',
+          logging: false,
+          useCORS: true
+        });
+        
+        const link = document.createElement('a');
+        const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
+        const fileName = `SCP_ID_${(fullNameInput.value.trim() || 'UNKNOWN').replace(/\s/g, '_')}_${timestamp}.png`;
+        link.download = fileName;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        
+        downloadBtn.innerHTML = originalText;
+        downloadBtn.disabled = false;
+      } catch (error) {
+        console.error('Error:', error);
+        alert('Gagal mendownload kartu. Silakan coba lagi.');
+        downloadBtn.innerHTML = originalText;
+        downloadBtn.disabled = false;
+      }
+    }
+
+    // Event listener untuk REAL-TIME update
+    fullNameInput.addEventListener('input', updateCard);
+    dobInput.addEventListener('input', updateCard);
+    genderSelect.addEventListener('change', updateCard);
+    heightInput.addEventListener('input', updateCard);
+    classInput.addEventListener('input', updateCard);
+    mugshotUpload.addEventListener('change', handleMugshotUpload);
+    
+    document.getElementById('downloadBtn').addEventListener('click', downloadIDCard);
+    
+    // Inisialisasi pertama kali
+    updateCard();
+  </script>
+  
+  <div class="text-center text-[10px] text-gray-600 mt-8 no-print font-mono">
+    SCP Foundation ID Card Generator — Data langsung update saat kamu mengetik / memilih opsi.
+  </div>
+</body>
+</html>
